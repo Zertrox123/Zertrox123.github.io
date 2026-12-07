@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuddle & Chocolatine - Détails</title>
+    <link rel="stylesheet" href="../static/style.css?v=7">
+    <link rel="stylesheet" href="../static/responsive.css?v=7">
+</head>
+<body>
+    <div class="project-detail">
+        <div class="back-nav">
+            <a href="../index.html" class="back-link">← Retour au portfolio</a>
+        </div>
+        <header class="project-header">
+            <h1>Cuddle & Chocolatine</h1>
+            <div class="project-meta">
+                <span class="project-date">2026</span>
+                <span class="project-category category-web_outils">CI/CD & Qualité Logicielle</span>
+            </div>
+        </header>
+
+        <div class="project-content">
+            <h2>Description du projet</h2>
+            <div class="project-description">Conception et automatisation d'un pipeline d'intégration continue (CI/CD) complet avec GitHub Actions pour garantir la conformité et la qualité du code.
+
+Structure du pipeline (jobs séquentiels) :
+- Vérification de la norme de codage : Exécution de l'analyseur de style officiel sous conteneur Docker et génération d'annotations d'erreurs directement sur les commits et pull requests.
+- Contrôle de compilation : Compilation du projet avec Makefile sous conteneur Docker (Epitest), validation des règles clean et détection des exécutables requis avec timeout.
+- Exécution des tests : Lancement automatique des suites de tests unitaires (make tests_run) avec gestion des temps limites.
+- Déploiement miroir : Synchronisation automatique vers le dépôt miroir distant via clé SSH sécurisée.</div>
+
+            <h2>Technologies utilisées</h2>
+            <div class="tech-tags">
+                <span class="tech-tag">GitHub Actions</span>
+                <span class="tech-tag">CI/CD</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">Bash</span>
+                <span class="tech-tag">Makefile</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

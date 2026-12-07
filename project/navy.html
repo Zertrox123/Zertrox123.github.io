@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navy - Details</title>
+    <link rel="stylesheet" href="../static/style.css?v=7">
+    <link rel="stylesheet" href="../static/responsive.css?v=7">
+</head>
+<body>
+    <div class="project-detail">
+        <div class="back-nav">
+            <a href="../index.html" class="back-link">← Retour au portfolio</a>
+        </div>
+        <header class="project-header">
+            <h1>Navy</h1>
+            <div class="project-meta">
+                <span class="project-date">2024</span>
+                <span class="project-category category-systemes">Systemes Unix</span>
+            </div>
+        </header>
+
+        <div class="project-content">
+            <h2>Description du projet</h2>
+            <div class="project-description">Jeu de bataille navale en C ou deux processus communiquent par signaux Unix (B-PSU-100).
+
+Chaque joueur lance son processus avec un fichier de placement de bateaux. La communication se fait uniquement par SIGUSR1 et SIGUSR2, ce qui oblige a encoder les coordonnees de tir bit par bit via les signaux.
+
+Gestion du tour par tour, detection des touches/coules et affichage des grilles dans le terminal.</div>
+
+            <h2>Technologies utilisees</h2>
+            <div class="tech-tags">
+                <span class="tech-tag">C</span>
+                <span class="tech-tag">Unix Signals</span>
+                <span class="tech-tag">IPC</span>
+                <span class="tech-tag">Makefile</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Zertrox123</title>
+    <link rel="stylesheet" href="static/style.css?v=8">
+    <link rel="stylesheet" href="static/responsive.css?v=8">
+    <style>
+    
+    .main-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-bottom: 1.2rem;
+        width: 100%;
+    }
+
+    .main-header h1 {
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    .crazy-switch {
+        position: static !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.95rem;
+        color: #c9d1d9;
+        user-select: none;
+        margin: 0 !important;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: #555;
+        transition: .3s;
+        border-radius: 24px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .3s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider {
+        background-color: #2ea043;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(20px);
+    }
+
+    @media (max-width: 640px) {
+        .main-header {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .main-header h1 {
+            font-size: 1.35rem;
+            line-height: 1.3;
+        }
+
+        .crazy-switch {
+            font-size: 0.8rem !important;
+            gap: 0.4rem !important;
+        }
+
+        .switch {
+            width: 36px !important;
+            height: 20px !important;
+        }
+
+        .slider:before {
+            height: 14px !important;
+            width: 14px !important;
+            left: 3px !important;
+            bottom: 3px !important;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(16px) !important;
+        }
+    }
+
+    
+    #duckContainer {
+        position: fixed;
+        z-index: 99999;
+        cursor: pointer;
+        user-select: none;
+        pointer-events: auto;
+        will-change: left, top, transform;
+        padding: 30px;
+        margin: -30px;
+        touch-action: manipulation;
+    }
+
+    .duck-sprite {
+        display: inline-block;
+        animation: duck-waddle 0.4s ease-in-out infinite alternate;
+        filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+    }
+
+    .duck-quack-text {
+        position: fixed;
+        z-index: 100000;
+        pointer-events: none;
+        user-select: none;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.85rem;
+        font-style: italic;
+        color: #ffffff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+        white-space: nowrap;
+        animation: quack-fast 0.45s ease-out forwards;
+    }
+
+    @keyframes quack-fast {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, 0) var(--flip, scaleX(1)) rotate(var(--rot, 0deg)) scale(0.6);
+        }
+        25% {
+            opacity: 1;
+            transform: translate(-50%, -12px) var(--flip, scaleX(1)) rotate(var(--rot, 0deg)) scale(1.1);
+        }
+        50% {
+            opacity: 1;
+            transform: translate(-50%, -22px) var(--flip, scaleX(1)) rotate(var(--rot, 0deg)) scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -40px) var(--flip, scaleX(1)) rotate(var(--rot, 0deg)) scale(0.9);
+        }
+    }
+
+    
+    .category-nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.5rem 0 2rem 0;
+        border-bottom: 1px solid #30363d;
+        padding-bottom: 1rem;
+    }
+
+    .nav-tab {
+        background: #161b22;
+        color: #8b949e;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        padding: 0.5rem 0.95rem;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        user-select: none;
+    }
+
+    .nav-tab:hover {
+        color: #c9d1d9;
+        border-color: #58a6ff;
+        background: #21262d;
+    }
+
+    .nav-tab.active {
+        background: #1f6feb;
+        color: #ffffff;
+        border-color: #58a6ff;
+        font-weight: bold;
+    }
+
+    .filter-dropdown-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .filter-btn {
+        background: #161b22;
+        color: #8b949e;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        padding: 0.5rem 0.95rem;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.88rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        user-select: none;
+        transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.open {
+        color: #c9d1d9;
+        border-color: #58a6ff;
+        background: #21262d;
+    }
+
+    .filter-btn.active-filter {
+        background: rgba(31, 111, 235, 0.2) !important;
+        border-color: #58a6ff !important;
+        color: #58a6ff !important;
+        font-weight: bold;
+    }
+
+    .filter-btn.active-filter svg {
+        stroke: #58a6ff !important;
+    }
+
+    .filter-btn.active-filter .dropdown-arrow {
+        color: #58a6ff !important;
+    }
+
+    .filter-dropdown-menu {
+        display: none !important;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        left: auto;
+        z-index: 99999;
+        min-width: 190px;
+        width: max-content;
+        white-space: nowrap;
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        padding: 0.35rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .filter-dropdown-menu.show {
+        display: block !important;
+    }
+
+    .filter-option {
+        padding: 0.5rem 1rem;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.84rem;
+        color: #c9d1d9;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+        user-select: none;
+    }
+
+    .filter-option:hover {
+        background: #21262d;
+        color: #58a6ff;
+    }
+
+    .filter-option.active {
+        background: rgba(31, 111, 235, 0.2);
+        color: #58a6ff;
+        font-weight: bold;
+    }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <h1>~/Portfolio_<span class="accent">dev</span></h1>
+        <div class="crazy-switch">
+            <label class="switch">
+                <input type="checkbox" id="crazy-toggle">
+                <span class="slider round"></span>
+            </label>
+            <span>Crazy Mode</span>
+        </div>
+    </header>
+
+    <p style="margin-bottom: 1.5rem;">
+        Salut, je suis <b>Omar</b>, un étudiant passionné par
+        <span class="dynamic-lang">
+            <span class="ticker">
+                <span class="word">Python</span>
+                <span class="word">C</span>
+                <span class="word">Git</span>
+                <span class="word">MySQL</span>
+                <span class="word">Linux</span>
+                <span class="word">Rust</span>
+            </span>
+        </span>
+    </p>
+
+    
+    <nav class="category-nav">
+        <button class="nav-tab active" data-category="main">Projets principaux <span id="count-main">(8)</span></button>
+        <button class="nav-tab" data-category="tek1">Projet année 1 <span id="count-tek1">(18)</span></button>
+        <button class="nav-tab" data-category="tek2">Projet année 2 <span id="count-tek2">(15)</span></button>
+        <button class="nav-tab" data-category="perso">Projet perso <span id="count-perso">(9)</span></button>
+
+        
+        <div class="filter-dropdown-container">
+            <button type="button" class="filter-btn" id="filterToggleBtn" title="Filtrer par langage">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span id="filterLabel">Filtre</span>
+                <span class="dropdown-arrow">▾</span>
+            </button>
+            <div class="filter-dropdown-menu" id="filterDropdownMenu">
+                <div class="filter-option active" data-lang="all">Tous les langages</div>
+                <div class="filter-option" data-lang="c">C</div>
+                <div class="filter-option" data-lang="cpp">C++</div>
+                <div class="filter-option" data-lang="python">Python</div>
+                <div class="filter-option" data-lang="rust">Rust</div>
+                <div class="filter-option" data-lang="js">JavaScript / Web</div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="project-section" data-section="systemes">
+        <h2>Systèmes & Bas-Niveau</h2>
+        <div class="projects-container">
+            <a href="project/zappy.html" class="project-card" data-year="tek2" data-featured="true" data-lang="c,cpp,python">
+                <h3>Zappy</h3>
+                <p>Jeu en réseau distribué : Serveur TCP en C, IA en C++/Python et client graphique</p>
+            </a>
+            <a href="project/the-plazza.html" class="project-card" data-year="tek2" data-featured="true" data-lang="cpp">
+                <h3>The Plazza & Panoramix</h3>
+                <p>Simulation en C++20 et C avec multi-threading et communication inter-processus</p>
+            </a>
+            <a href="project/corewar.html" class="project-card" data-year="tek2" data-featured="true" data-lang="c">
+                <h3>Corewar</h3>
+                <p>Machine virtuelle en C avec cycles d'exécution et assembleur bytecode</p>
+            </a>
+            <a href="project/myteams.html" class="project-card" data-year="tek2" data-featured="true" data-lang="c">
+                <h3>MyTeams</h3>
+                <p>Plateforme collaborative multi-clients en Rust/C++ avec protocole réseau TCP</p>
+            </a>
+            <a href="project/myftp.html" class="project-card" data-year="tek2" data-featured="true" data-lang="c">
+                <h3>MyFTP</h3>
+                <p>Serveur FTP en C conforme à la norme RFC 959 avec gestion multi-clients</p>
+            </a>
+            <a href="project/minishell.html" class="project-card" data-year="tek2" data-lang="c">
+                <h3>Minishell 2</h3>
+                <p>Reproduction d'un shell Unix (Bash/Zsh) avec pipes, redirections et opérateurs logiques</p>
+            </a>
+            <a href="project/pdgrush4.html" class="project-card" data-year="tek2" data-lang="cpp">
+                <h3>PDG Rush 4</h3>
+                <p>Moniteur de ressources système en C++20 avec interface NCurses et SFML</p>
+            </a>
+            <a href="project/my-top.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>My Top</h3>
+                <p>Reproduction de la commande "top" d'Unix avec parsing de /proc/</p>
+            </a>
+            <a href="project/my-sudo.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>My Sudo</h3>
+                <p>Recréation de la commande "Sudo" avec gestion des privilèges et authentification</p>
+            </a>
+            <a href="project/minishell1.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Minishell 1</h3>
+                <p>Interpréteur de commandes Unix initial avec exécution et gestion des variables</p>
+            </a>
+            <a href="project/myls.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>My LS</h3>
+                <p>Recréation complète de la commande Unix "ls" avec options et métadonnées fichiers</p>
+            </a>
+            <a href="project/navy.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Navy</h3>
+                <p>Bataille navale multijoueur en terminal communiquant exclusivement par signaux Unix</p>
+            </a>
+            <a href="project/secured.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Secured</h3>
+                <p>Table de hachage associative optimisée et sécurisée en langage C</p>
+            </a>
+            <a href="project/myprintf.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>MyPrintf</h3>
+                <p>Réimplémentation complète de la fonction printf de la libc en C</p>
+            </a>
+            <a href="project/organized.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Organized</h3>
+                <p>Gestionnaire d'inventaire avec listes chaînées et algorythmes de tri dynamique</p>
+            </a>
+        </div>
+    </section>
+
+    
+    <section class="project-section" data-section="ia">
+        <h2>Intelligence Artificielle & Agents</h2>
+        <div class="projects-container">
+            <a href="project/cvrie.html" class="project-card" data-year="tek2" data-featured="true" data-lang="python">
+                <h3>CVRIE (Computer Vision)</h3>
+                <p>Reconnaissance et extraction d'informations par vision par ordinateur</p>
+            </a>
+            <a href="project/persona-ai.html" class="project-card" data-year="tek2" data-featured="true" data-lang="python">
+                <h3>Persona AI</h3>
+                <p>Agents conversationnels et automatisation de workflows intelligents</p>
+            </a>
+            <a href="project/starttrek-ai.html" class="project-card" data-year="tek2" data-lang="python">
+                <h3>Star Trek AI</h3>
+                <p>Agent décisionnel autonome et navigation spatiale algorythmique</p>
+            </a>
+            <a href="project/tardis.html" class="project-card" data-year="tek2" data-lang="python">
+                <h3>Tardis AI</h3>
+                <p>IA prédictive des retards de trains à partir de données historiques</p>
+            </a>
+            <a href="project/need4stek.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Need4Stek</h3>
+                <p>Algorythme de conduite autonome de voiture sur circuit via capteur LiDAR</p>
+            </a>
+            <a href="project/local-ai.html" class="project-card" data-year="perso" data-lang="python">
+                <h3>Local AI</h3>
+                <p>Plateforme locale d'inférence et d'orchestration de modèles LLM hors-ligne</p>
+            </a>
+            <a href="project/minecraft-ai.html" class="project-card" data-year="perso" data-lang="python">
+                <h3>Minecraft AI</h3>
+                <p>Bot autonome en Python avec pathfinding 2D (A*) et automatisation d'actions</p>
+            </a>
+        </div>
+    </section>
+
+    
+    <section class="project-section" data-section="graphisme">
+        <h2>Graphisme 2D/3D & Jeux</h2>
+        <div class="projects-container">
+            <a href="project/my-hunter.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>My Hunter</h3>
+                <p>Mini-jeu graphique 2D en C avec la bibliothèque CSFML</p>
+            </a>
+            <a href="project/myradar.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>My Radar</h3>
+                <p>Simulation graphique de contrôle aérien avec détection de collisions en C CSFML</p>
+            </a>
+            <a href="project/myworld.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>My World</h3>
+                <p>Éditeur de terrain isométrique en C avec rendu CSFML en temps réel</p>
+            </a>
+            <a href="project/sokoban.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Sokoban</h3>
+                <p>Jeu de réflexion Sokoban développé en C avec la bibliothèque ncurses</p>
+            </a>
+            <a href="project/geometry-dash.html" class="project-card" data-year="perso" data-lang="python">
+                <h3>Geometry Dash Recorder</h3>
+                <p>Enregistreur et analyseur automatique de parties avec vision par ordinateur</p>
+            </a>
+            <a href="project/cinedle.html" class="project-card" data-year="perso" data-lang="js">
+                <h3>Cinedle</h3>
+                <p>Jeu web interactif de devinettes de films et logique de recommandations</p>
+            </a>
+            <a href="project/youtube-game.html" class="project-card" data-year="perso" data-lang="python">
+                <h3>Youtube Game</h3>
+                <p>Bot Discord interactif avec système de jeu RPG et base MySQL</p>
+            </a>
+        </div>
+    </section>
+
+    
+    <section class="project-section" data-section="web">
+        <h2>Web, Backend & Réseau</h2>
+        <div class="projects-container">
+            <a href="project/my_portfolio.html" class="project-card" data-year="perso" data-featured="true" data-lang="rust,js,web">
+                <h3>Portfolio web</h3>
+                <p>Site portfolio développé en Rust avec Rocket, Tera et interface web responsive</p>
+            </a>
+            <a href="project/epytodo.html" class="project-card" data-year="tek2" data-lang="js,web">
+                <h3>EpyTodo</h3>
+                <p>API REST web backend et gestion de tâches avec base de données MySQL</p>
+            </a>
+        </div>
+    </section>
+
+    
+    <section class="project-section" data-section="outils">
+        <h2>Outils, Algorythmes & Infrastructure</h2>
+        <div class="projects-container">
+            <a href="project/settingup.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Setting Up (BSQ)</h3>
+                <p>Algorythme d'optimisation 2D pour localiser le plus grand carré dans une grille</p>
+            </a>
+            <a href="project/piscine-c.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Exercices d'apprentissage (Piscine C)</h3>
+                <p>Immersion intensive en C : gestion de la mémoire, pointeurs, structures et Makefiles</p>
+            </a>
+            <a href="project/amazed.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>A-Maze-D</h3>
+                <p>Algorythme de résolution de labyrinthe et recherche de chemin optimal</p>
+            </a>
+            <a href="project/maths.html" class="project-card" data-year="tek1" data-lang="python,c">
+                <h3>Projets Mathématiques</h3>
+                <p>Calculs de trajectoires, matrices, cryptographie et analyse (101 à 105)</p>
+            </a>
+            <a href="project/popeye.html" class="project-card" data-year="tek1" data-lang="c">
+                <h3>Popeye & RobotFactory</h3>
+                <p>Conteneurisation d'architectures applicatives et microservices avec Docker</p>
+            </a>
+            <a href="project/piscine-cpp.html" class="project-card" data-year="tek2" data-lang="cpp">
+                <h3>Exercices d'apprentissage (Piscine C++)</h3>
+                <p>Immersion intensive en C++ : POO, templates, conteneurs STL et smart pointers</p>
+            </a>
+            <a href="project/codewash.html" class="project-card" data-year="tek2" data-lang="js,web">
+                <h3>CodeWash</h3>
+                <p>Application desktop et web en React 19, Vite, Electron et Tailwind CSS</p>
+            </a>
+            <a href="project/cuddle.html" class="project-card" data-year="tek2" data-lang="c">
+                <h3>Cuddle & Chocolatine</h3>
+                <p>Pipeline CI/CD automatisé avec GitHub Actions et workflow de tests d'intégration</p>
+            </a>
+            <a href="project/rust-vm.html" class="project-card" data-year="perso" data-lang="rust">
+                <h3>Rust VM</h3>
+                <p>Machine virtuelle à pile et interpréteur de bytecode en Rust avec sécurités</p>
+            </a>
+            <a href="project/anti-ux.html" class="project-card" data-year="perso" data-lang="js">
+                <h3>Anti-UX</h3>
+                <p>Application web interactive explorant les dark patterns et interfaces inversées</p>
+            </a>
+            <a href="project/hackathon-crypto.html" class="project-card" data-year="perso" data-lang="python">
+                <h3>Hackathon Crypto</h3>
+                <p>Projet de sécurité informatique et cryptanalyse développé en équipe</p>
+            </a>
+        </div>
+    </section>
+
+    
+    <div id="no-projects-msg" style="display: none; text-align: center; color: #8b949e; padding: 3.5rem 1rem; font-family: 'Fira Code', monospace; font-size: 0.95rem; border: 1px dashed #30363d; border-radius: 8px; margin: 2rem 0;">
+        Aucun projet ne correspond à ce filtre pour cette catégorie.
+    </div>
+
+    
+    <div id="duckContainer" title="Clique-moi !">
+        <div class="duck-sprite">
+            <svg viewBox="0 0 64 64" width="56" height="56" style="display: block;">
+                
+                <ellipse cx="28" cy="42" rx="20" ry="14" fill="#facc15" />
+                
+                <path d="M10 40 Q4 32 8 28 Q14 34 18 38 Z" fill="#facc15" />
+                
+                <ellipse cx="26" cy="42" rx="10" ry="6" fill="#eab308" />
+                
+                <circle cx="44" cy="24" r="12" fill="#facc15" />
+                
+                <circle cx="48" cy="22" r="2.5" fill="#1e293b" />
+                <circle cx="49" cy="21" r="0.8" fill="#ffffff" />
+                
+                <path d="M54 24 Q64 26 55 30 Z" fill="#f97316" />
+                
+                <ellipse cx="30" cy="56" rx="14" ry="2" fill="rgba(0, 0, 0, 0.3)" />
+            </svg>
+        </div>
+    </div>
+
+    <script>
+    const toggle = document.getElementById('crazy-toggle');
+    let crazyActive = false;
+
+    let positions = Array.from(document.querySelectorAll('.project-card')).map(() => ({ x: 0, y: 0 }));
+
+    function randomOffset(max = 2) {
+        return Math.random() * max * 2 - max;
+    }
+
+    function animateProjects() {
+        if (!crazyActive) return;
+
+        const allCards = document.querySelectorAll('.project-card');
+        allCards.forEach((proj, i) => {
+            if (proj.style.display === 'none') return;
+            if (!positions[i]) positions[i] = { x: 0, y: 0 };
+            positions[i].x += randomOffset(1.5);
+            positions[i].y += randomOffset(1.5);
+
+            positions[i].x = Math.max(-20, Math.min(20, positions[i].x));
+            positions[i].y = Math.max(-20, Math.min(20, positions[i].y));
+
+            proj.style.transform = `translate(${positions[i].x}px, ${positions[i].y}px)`;
+        });
+
+        requestAnimationFrame(animateProjects);
+    }
+
+    toggle.addEventListener('change', () => {
+        crazyActive = toggle.checked;
+
+        if (crazyActive) {
+            animateProjects();
+        } else {
+            document.querySelectorAll('.project-card').forEach((proj) => {
+                proj.style.transform = 'translate(0px, 0px)';
+            });
+            positions = Array.from(document.querySelectorAll('.project-card')).map(() => ({ x: 0, y: 0 }));
+        }
+    });
+
+    const categoryTabs = document.querySelectorAll('.nav-tab[data-category]');
+    const projectSections = document.querySelectorAll('.project-section');
+    const projectCards = document.querySelectorAll('.project-card');
+    const filterToggleBtn = document.getElementById('filterToggleBtn');
+    const filterDropdownMenu = document.getElementById('filterDropdownMenu');
+    const filterOptions = document.querySelectorAll('.filter-option');
+    const filterLabel = document.getElementById('filterLabel');
+
+    let currentCategory = 'main';
+    let currentLang = 'all';
+
+    function applyFilters() {
+        let totalVisibleCards = 0;
+        let countMain = 0;
+        let countTek1 = 0;
+        let countTek2 = 0;
+        let countPerso = 0;
+
+        projectSections.forEach(section => {
+            const cards = section.querySelectorAll('.project-card');
+            let sectionVisibleCards = 0;
+
+            cards.forEach(card => {
+                const year = card.getAttribute('data-year');
+                const isFeatured = card.getAttribute('data-featured') === 'true';
+                const cardLangs = (card.getAttribute('data-lang') || '').split(',');
+
+                const matchCat = (currentCategory === 'main' && isFeatured) ||
+                                 (currentCategory === 'tek1' && year === 'tek1') ||
+                                 (currentCategory === 'tek2' && year === 'tek2') ||
+                                 (currentCategory === 'perso' && year === 'perso');
+
+                const matchLang = (currentLang === 'all') || 
+                                  cardLangs.includes(currentLang) ||
+                                  (currentLang === 'js' && (cardLangs.includes('web') || cardLangs.includes('javascript')));
+
+                if (matchCat && matchLang) {
+                    card.style.display = '';
+                    sectionVisibleCards++;
+                    totalVisibleCards++;
+                } else {
+                    card.style.display = 'none';
+                }
+
+                if (matchLang) {
+                    if (isFeatured) countMain++;
+                    if (year === 'tek1') countTek1++;
+                    if (year === 'tek2') countTek2++;
+                    if (year === 'perso') countPerso++;
+                }
+            });
+
+            section.style.display = (sectionVisibleCards > 0) ? '' : 'none';
+        });
+
+        const noProjectsMsg = document.getElementById('no-projects-msg');
+        if (noProjectsMsg) {
+            noProjectsMsg.style.display = (totalVisibleCards === 0) ? 'block' : 'none';
+        }
+
+        const elMain = document.getElementById('count-main');
+        const elTek1 = document.getElementById('count-tek1');
+        const elTek2 = document.getElementById('count-tek2');
+        const elPerso = document.getElementById('count-perso');
+
+        if (elMain) elMain.textContent = `(${countMain})`;
+        if (elTek1) elTek1.textContent = `(${countTek1})`;
+        if (elTek2) elTek2.textContent = `(${countTek2})`;
+        if (elPerso) elPerso.textContent = `(${countPerso})`;
+
+        if (history.replaceState) {
+            history.replaceState(null, null, '#' + currentCategory);
+        }
+    }
+
+    categoryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            currentCategory = tab.getAttribute('data-category');
+            categoryTabs.forEach(t => t.classList.toggle('active', t === tab));
+            applyFilters();
+        });
+    });
+
+    if (filterToggleBtn && filterDropdownMenu) {
+        filterToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = filterDropdownMenu.classList.toggle('show');
+            filterToggleBtn.classList.toggle('open', isOpen);
+        });
+
+        filterOptions.forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentLang = option.getAttribute('data-lang');
+                filterOptions.forEach(opt => opt.classList.toggle('active', opt === option));
+                
+                filterLabel.textContent = 'Filtre';
+                if (currentLang === 'all') {
+                    filterToggleBtn.classList.remove('active-filter');
+                } else {
+                    filterToggleBtn.classList.add('active-filter');
+                }
+
+                filterDropdownMenu.classList.remove('show');
+                filterToggleBtn.classList.remove('open');
+                applyFilters();
+            });
+        });
+
+        document.addEventListener('click', () => {
+            filterDropdownMenu.classList.remove('show');
+            filterToggleBtn.classList.remove('open');
+        });
+    }
+
+    const currentHash = window.location.hash.replace('#', '');
+    if (['main', 'tek1', 'tek2', 'perso'].includes(currentHash)) {
+        currentCategory = currentHash;
+        categoryTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-category') === currentCategory));
+    }
+
+    applyFilters();
+
+    (function initDuck() {
+        const duck = document.getElementById('duckContainer');
+        if (!duck) return;
+
+        let posX = window.innerWidth + 80;
+        let posY = Math.random() * (window.innerHeight - 150) + 40;
+        let direction = -1;
+        let speed = 2.4;
+
+        duck.style.top = posY + 'px';
+        duck.style.left = posX + 'px';
+
+        function setRandomY() {
+            const maxY = Math.max(100, window.innerHeight - 120);
+            posY = Math.random() * (maxY - 40) + 40;
+            duck.style.top = posY + 'px';
+        }
+
+        function animateDuck() {
+            posX += direction * speed;
+            duck.style.left = posX + 'px';
+
+            if (direction === -1 && posX < -100) {
+                direction = 1;
+                duck.style.transform = 'scaleX(-1)';
+                setRandomY();
+            } else if (direction === 1 && posX > window.innerWidth + 80) {
+                direction = -1;
+                duck.style.transform = 'scaleX(1)';
+                setRandomY();
+            }
+
+            requestAnimationFrame(animateDuck);
+        }
+
+        requestAnimationFrame(animateDuck);
+
+        function triggerQuack(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            const rect = duck.getBoundingClientRect();
+            const quack = document.createElement('span');
+            quack.className = 'duck-quack-text';
+            quack.textContent = 'Coin coin';
+
+            const angle = (Math.random() * 60 - 30).toFixed(1);
+            quack.style.setProperty('--rot', `${angle}deg`);
+            quack.style.setProperty('--flip', direction === 1 ? 'scaleX(-1)' : 'scaleX(1)');
+
+            const offsetX = (Math.random() * 30 - 15);
+            const offsetY = (Math.random() * 20 - 10);
+            quack.style.left = (rect.left + rect.width / 2 + offsetX) + 'px';
+            quack.style.top = (rect.top + 15 + offsetY) + 'px';
+
+            document.body.appendChild(quack);
+
+            setTimeout(() => {
+                if (quack.parentNode) {
+                    quack.parentNode.removeChild(quack);
+                }
+            }, 460);
+        }
+
+        duck.addEventListener('pointerdown', triggerQuack);
+
+        window.addEventListener('resize', () => {
+            if (posY > window.innerHeight - 100) setRandomY();
+        });
+    })();
+    </script>
+</body>
+</html>

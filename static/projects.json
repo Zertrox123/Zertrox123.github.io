@@ -1,0 +1,306 @@
+[
+  {
+    "id": "zappy",
+    "name": "Zappy",
+    "description": "Jeu en réseau distribué : Serveur TCP en C, IA en C++/Python et client graphique",
+    "category": "systemes",
+    "detailed_description": "Projet de synthèse de 2ème année (G-YEP-400) simulant un monde virtuel temps réel où des équipes d'agents IA s'affrontent pour collecter des ressources et évoluer.\n\nComposants de l'architecture :\n    1. Serveur réseau en C : Gestion multi-clients avec select, protocole TCP et boucle de jeu cadencée.\n    2. Client IA autonome : Algorythme d'exploration, communication inter-drones par broadcast audio et coordination d'équipes.\n    3. Visualiseur graphique : Rendu visuel temps réel du monde et des actions.",
+    "technologies": [
+      "C",
+      "C++",
+      "Python",
+      "TCP/IP",
+      "select",
+      "Network Protocol",
+      "AI"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "the-plazza",
+    "name": "The Plazza & Panoramix",
+    "description": "Moteur de simulation haute concurrence en C++20 avec processus, IPC et Thread Pools",
+    "category": "systemes",
+    "detailed_description": "Projets de programmation concurrente (G-CCP-400) simulant des systèmes distribués à forte charge sans deadlocks ni race conditions.\n\nFonctionnalités principales :\n    - The Plazza : Réception centrale répartissant des commandes sur plusieurs processus cuisines enfants via Named Pipes et Sockets de domaine Unix. Thread Pool optimisé avec mutex, sémaphores et variables de condition.\n    - Panoramix : Modélisation et synchronisation multithread stricte en C/C++ (problème des philosophes/druide).\n    - Load balancing dynamique et gestion automatisée des ressources.\n\nCompétences clés : C++20 moderne, threads POSIX, sémaphores, communication inter-processus (IPC) et architectures asynchrones.",
+    "technologies": [
+      "C++20",
+      "Multithreading",
+      "IPC",
+      "Pipes",
+      "Thread Pools",
+      "POSIX"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "corewar",
+    "name": "Corewar",
+    "description": "Machine virtuelle, ordonnanceur de processus et assembleur bytecode en C",
+    "category": "systemes",
+    "detailed_description": "Projet d'émulation bas-niveau (B-CPE-200) simulant une arène mémoire circulaire de 6 Ko où plusieurs programmes champions s'affrontent en exécutant du bytecode assembleur.\n\nFonctionnalités principales :\n    - Interprétation et ordonnancement dynamique des processus exécutés en temps réel avec compteurs de cycles et gestion des temps d'instructions.\n    - Gestion de l'arène mémoire circulaire et prévention des collisions d'adressage.\n    - Assembleur personnalisé (.s vers binaire exécutable .cor) avec parsing de labels et d'opcodes.\n\nCompétences clés : C avancé, manipulation de pointeurs, encodage binaire et architecture machine virtuelle.",
+    "technologies": [
+      "C",
+      "ASM",
+      "Bytecode",
+      "Virtual Machine",
+      "Scheduling",
+      "Unix"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "myteams",
+    "name": "MyTeams",
+    "description": "Plateforme collaborative distribuée multi-clients en C avec protocole binaire TCP",
+    "category": "systemes",
+    "detailed_description": "Développement d'un serveur et client de communication collaborative (G-NWP-400).\n\nFonctionnalités principales :\n    - Serveur asynchrone non-bloquant gérant de multiples connexions simultanées avec select/poll.\n    - Architecture : Équipes (Teams), Canaux (Channels), Fils de discussion (Threads) et Messages privés (DMs).\n    - Protocole réseau binaire sur mesure et persistance des données sur disque.\n\nCompétences clés : Programmation réseau bas-niveau en C, sockets TCP, sérialisation binaire et gestion d'état serveur.",
+    "technologies": [
+      "Rust",
+      "C++",
+      "TCP/IP",
+      "Sockets",
+      "Sérialisation",
+      "Unix"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "myftp",
+    "name": "MyFTP",
+    "description": "Serveur FTP asynchrone conforme à la norme RFC 959 en C",
+    "category": "systemes",
+    "detailed_description": "Implémentation complète d'un serveur de transfert de fichiers (G-NWP-400) respectant la spécification RFC 959.\n\nFonctionnalités principales :\n    - Connexion de contrôle (port 21) et connexions de données dynamiques (modes PASV et PORT).\n    - Implémentation des commandes standard : USER, PASS, CWD, CDUP, QUIT, DELE, PWD, PASV, PORT, HELP, NOOP, RETR, STOR, LIST.\n    - Gestion des utilisateurs et isolation sécurisée des répertoires.\n\nCompétences clés : Protocoles RFC internet, sockets TCP doubles et transferts de données asynchrones.",
+    "technologies": [
+      "C",
+      "RFC 959",
+      "TCP/IP",
+      "Sockets",
+      "Unix"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "minishell",
+    "name": "Minishell 2",
+    "description": "Reproduction d'un shell Unix (Bash/Zsh) avec pipes, redirections et opérateurs logiques",
+    "category": "systemes",
+    "detailed_description": "Interpréteur de commandes Unix complet en langage C (B-PSU-200).\n\nFonctionnalités principales :\n    - Prompt interactif avec historique et parsing de ligne de commande.\n    - Exécution des commandes via fork, execve et waitpid.\n    - Gestion des pipes multiples (|), redirections (<, >, >>, <<) et séparateurs (; , &&, ||).\n    - Builtins internes : cd, env, setenv, unsetenv, exit, echo, export, alias.\n    - Gestion des signaux Unix et libération intégrale de la mémoire.",
+    "technologies": [
+      "C",
+      "Unix",
+      "Pipes",
+      "Process Management",
+      "IPC"
+    ],
+    "date": "2025",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "my-top",
+    "name": "My Top",
+    "description": "Reproduction de la commande \"top\" d'Unix avec parsing de /proc/",
+    "category": "systemes",
+    "detailed_description": "Reprogrammation en langage C de l'utilitaire top sous Unix pour comprendre le noyau et la gestion des processus.\n\nFonctionnalités principales :\n    - Lecture et parsing des métriques du système de fichiers virtuel /proc/.\n    - Monitoring temps réel : PID, état des processus, charge CPU, consommation RAM et nom de commande.\n    - Rafraîchissement automatique et tri interactif.",
+    "technologies": [
+      "C",
+      "Unix",
+      "/proc",
+      "Systems"
+    ],
+    "date": "2024",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "my-sudo",
+    "name": "My Sudo",
+    "description": "Recréation de la commande \"Sudo\" avec gestion des privilèges et authentification",
+    "category": "systemes",
+    "detailed_description": "Reprogrammation en langage C du mécanisme d'élévation de privilèges sous Unix.\n\nFonctionnalités principales :\n    - Authentification utilisateur par mot de passe.\n    - Vérification des droits dans les fichiers de configuration sudoers.\n    - Exécution des commandes avec privilèges root temporaires et gestion d'erreurs sécurisée.",
+    "technologies": [
+      "C",
+      "Unix",
+      "Security",
+      "Authentication"
+    ],
+    "date": "2025",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "persona-ai",
+    "name": "Persona AI",
+    "description": "Agents conversationnels et automatisation de workflows intelligents",
+    "category": "ia",
+    "detailed_description": "Projet d'intelligence artificielle axé sur la création d'agents conversationnels autonomes et l'automatisation de workflows avec n8n et OpenAI.\n\nFonctionnalités principales :\n    - Agents avec mémoire contextuelle, adaptation dynamique du ton et routage d'intentions.\n    - Workflow automatisé de curation d'actualités et génération de newsletters personnalisées.\n    - Gestion des utilisateurs et planification via base PostgreSQL et API Gmail.",
+    "technologies": [
+      "n8n",
+      "OpenAI GPT",
+      "PostgreSQL",
+      "Agents IA",
+      "Automatisation"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "starttrek-ai",
+    "name": "Star Trek AI",
+    "description": "Agent décisionnel autonome et navigation spatiale algorythmique",
+    "category": "ia",
+    "detailed_description": "Projet d'intelligence artificielle centré sur l'apprentissage par renforcement pour entraîner des agents autonomes sur des environnements de simulation physique.\n\nFonctionnalités principales :\n    - Deep Q-Network (DQN) avec Keras / TensorFlow.\n    - Q-Learning et SARSA pour comparer la vitesse d'apprentissage.\n    - Entraînement sur environnements Gymnasium (LunarLander, CartPole).",
+    "technologies": [
+      "Python",
+      "Keras",
+      "TensorFlow",
+      "Gymnasium",
+      "DQN",
+      "Q-Learning"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "cvrie",
+    "name": "CVRIE (Computer Vision)",
+    "description": "Classification d'images médicales et analyse de données par clustering",
+    "category": "ia",
+    "detailed_description": "Projet d'intelligence artificielle appliquée combinant classification d'images médicales et analyse de données par clustering.\n\nFonctionnalités principales :\n    - Classification d'images médicales PneumoniaMNIST avec scikit-learn (Régression Logistique, Random Forest, SVM).\n    - Normalisation des données et optimisation du seuil de décision.\n    - Analyse exploratoire et regroupement automatique par clustering (K-Means).",
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "NumPy",
+      "pandas",
+      "Machine Learning",
+      "Computer Vision"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "tardis",
+    "name": "Tardis AI",
+    "description": "IA prédictive des retards de trains à partir de données historiques",
+    "category": "ia",
+    "detailed_description": "Modèle de machine learning supervisé en Python pour l'analyse prédictive.\n\nFonctionnalités principales :\n    - Nettoyage et préparation de jeux de données réels avec Pandas et NumPy.\n    - Entraînement de modèles de régression et classification pour prédire les retards ferroviaires.\n    - Évaluation statistique des performances et visualisations graphiques.",
+    "technologies": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn",
+      "Data Science"
+    ],
+    "date": "2025",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "epytodo",
+    "name": "EpyTodo",
+    "description": "API REST web backend et gestion de tâches avec base de données MySQL",
+    "category": "web_outils",
+    "detailed_description": "Application web backend (B-WEB-200) structurée autour d'une architecture MVC pour la gestion d'utilisateurs et de tâches.\n\nFonctionnalités principales :\n    - Authentification sécurisée par tokens JWT et hashage de mots de passe (bcrypt).\n    - Endpoints RESTful complets pour les opérations CRUD sur les utilisateurs et tâches.\n    - Connexion et requêtes optimisées vers une base relationnelle MySQL.",
+    "technologies": [
+      "Node.js",
+      "Express",
+      "MySQL",
+      "JWT",
+      "REST API"
+    ],
+    "date": "2025",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "codewash",
+    "name": "CodeWash",
+    "description": "Outil d'analyse statique, conformité et refactoring de code source",
+    "category": "web_outils",
+    "detailed_description": "Utilitaire d'ingénierie logicielle (G-ING-400) analysant les arbres syntaxiques pour vérifier le respect des normes de codage, détecter les mauvaises pratiques et optimiser les structures de code.",
+    "technologies": [
+      "Python",
+      "Static Analysis",
+      "Parsing",
+      "Tooling"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "my-hunter",
+    "name": "My Hunter",
+    "description": "Mini-jeu graphique 2D en C avec la bibliothèque CSFML",
+    "category": "web_outils",
+    "detailed_description": "Développement d'un jeu vidéo interactif en langage C avec la bibliothèque CSFML.\n\nFonctionnalités principales :\n    - Fenêtrage, boucle de jeu temps réel (gameloop) et limitation du framerate.\n    - Gestion des entrées clavier/souris pour viser et tirer sur des cibles mobiles.\n    - Animations graphiques, sons immersifs et calcul du score.",
+    "technologies": [
+      "C",
+      "CSFML",
+      "Game Dev",
+      "Graphics"
+    ],
+    "date": "2023",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "my_portfolio",
+    "name": "Portfolio web",
+    "description": "Site portfolio développé en Rust avec Rocket, Tera et interface web responsive",
+    "category": "personnel",
+    "detailed_description": "Site portfolio personnel développé avec un backend en Rust (Rocket et Tera) et une interface web responsive.\n\nFonctionnalités principales :\n    - Serveur HTTP en Rust avec rendu de templates Tera et routing dynamique.\n    - Espace d'administration pour la gestion des projets.\n    - Interface responsive avec système de filtres par catégorie et par langage.",
+    "technologies": [
+      "Rust",
+      "Rocket",
+      "Tera",
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123/Zertrox123.github.io"
+  },
+  {
+    "id": "cinedle",
+    "name": "Cinedle",
+    "description": "Jeu web interactif de devinettes de films et logique de recommandations",
+    "category": "personnel",
+    "detailed_description": "Application web ludique inspirée de Wordle adaptée au cinéma, interrogeant des bases de données de films et analysant les indices (acteurs, réalisateurs, années, genres) pour guider le joueur vers la solution.",
+    "technologies": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Web API"
+    ],
+    "date": "2026",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "youtube-game",
+    "name": "Youtube Game",
+    "description": "Bot Discord interactif avec système de jeu RPG et base MySQL",
+    "category": "personnel",
+    "detailed_description": "Bot Discord personnel développé en Python avec persistance des données sur serveur MySQL.\n\nFonctionnalités principales :\n    - Interactions et commandes asynchrones via l'API Discord.\n    - Système de progression de joueurs, gestion d'inventaire, économie virtuelle et classements.\n    - Communication optimisée et sécurisée avec la base de données relationnelle.",
+    "technologies": [
+      "Python",
+      "MySQL",
+      "Discord API",
+      "AsyncIO"
+    ],
+    "date": "2020",
+    "github": "https://github.com/Zertrox123"
+  },
+  {
+    "id": "geometry-dash",
+    "name": "Geometry Dash Recorder",
+    "description": "Enregistreur et analyseur automatique de parties avec vision par ordinateur",
+    "category": "personnel",
+    "detailed_description": "Outil d'automatisation en Python pour la capture de gameplay et la journalisation d'événements.\n\nFonctionnalités principales :\n    - Détection automatique du début et fin de run par analyse d'images en direct.\n    - Enregistrement vidéo en tâche de fond avec accélération FFmpeg.\n    - Logger d'inputs clavier/souris avec timestamps précis pour relecture et analyses.",
+    "technologies": [
+      "Python",
+      "OpenCV",
+      "FFmpeg",
+      "Automation"
+    ],
+    "date": "2025",
+    "github": "https://github.com/Zertrox123"
+  }
+]
